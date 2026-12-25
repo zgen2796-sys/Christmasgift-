@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Blue Lily Surprise</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle, #14583d, #03150e);
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.scene {
+  min-height: 100vh;
+  padding: 25px 12px 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+h1 {
+  color: #ffe6a1;
+  font-size: clamp(32px, 8vw, 48px);
+  text-shadow: 0 0 20px gold;
+  margin-top: 15px;
+}
+
+.subtitle {
+  color: #f7dca1;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+/* CHRISTMAS TREE */
+
+.tree {
+  position: relative;
+  font-size: 165px;
+  line-height: 1.2;
+  margin-top: 12px;
+  filter: drop-shadow(0 0 20px #e7c75e);
+  animation: treeFloat 3s infinite ease-in-out;
+}
+
+.tree::before {
+  content: "⭐";
+  position: absolute;
+  font-size: 38px;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: twinkle 1s infinite alternate;
+}
+
+.tree-lights {
+  color: gold;
+  font-size: 17px;
+  letter-spacing: 13px;
+  margin-top: -12px;
+  text-shadow: 0 0 12px gold;
+  animation: twinkle 1s infinite alternate;
+}
+
+/* GIFT */
+
+.instruction {
+  margin-top: 24px;
+  color: #ffe6a1;
+  animation: twinkle 1.5s infinite alternate;
+}
+
+.gift {
+  position: relative;
+  width: 140px;
+  height: 125px;
+  margin: 35px auto;
+  cursor: pointer;
+  animation: float 2s infinite;
+}
+
+.box {
+  position: absolute;
+  bottom: 0;
+  width: 140px;
+  height: 90px;
+  background: linear-gradient(120deg, #fa2549, #850018);
+  border-radius: 5px;
+}
+
+.ribbon {
+  position: absolute;
+  left: 58px;
+  bottom: 0;
+  width: 24px;
+  height: 90px;
+  background: #ffdb72;
+}
+
+.lid {
+  position: absolute;
+  top: 12px;
+  left: -7px;
+  width: 154px;
+  height: 27px;
+  background: #e91c3d;
+  border-radius: 5px;
+  z-index: 3;
+  transition: 1s;
+}
+
+.bow {
+  position: absolute;
+  top: -28px;
+  left: 45px;
+  font-size: 45px;
+  z-index: 4;
+  transition: 1s;
+}
+
+.gift.open .lid {
+  transform: translate(-35px, -90px) rotate(-35deg);
+}
+
+.gift.open .bow {
+  transform: translate(-35px, -90px) rotate(-35deg);
+}
+
+/* BLUE LILIES */
+
+.flowers {
+  display: none;
+  margin-top: 20px;
+  animation: bloom 2s ease;
+}
+
+.flowers.show {
+  display: block;
+}
+
+.bouquet {
+  width: 270px;
+  max-width: 90vw;
+  margin: auto;
+  filter: drop-shadow(0 0 15px #60aaff);
+  animation: bloom 2s ease;
+}
+
+.flowers h2 {
+  color: #b8dfff;
+  font-size: clamp(27px, 7vw, 38px);
+  margin-top: 15px;
+  text-shadow: 0 0 18px #328cff;
+}
+
+.flowers p {
+  color: #e0edff;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* LETTER */
+
+button {
+  border: 1px solid gold;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #a20e2c, #d99d36);
+  color: white;
+  padding: 14px 25px;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 22px auto;
+  box-shadow: 0 0 18px #d9a43f;
+}
+
+.letter {
+  display: none;
+  width: 95%;
+  max-width: 350px;
+  background: linear-gradient(135deg, #fff6dc, #eed5a6);
+  color: #61452e;
+  padding: 27px 22px;
+  border: 5px double #c79b4d;
+  border-radius: 8px;
+  text-align: left;
+  line-height: 1.8;
+  box-shadow: 0 0 25px #e6bc6b;
+}
+
+.letter.show {
+  display: block;
+  animation: bloom 1.2s ease;
+}
+
+.letter h3 {
+  text-align: center;
+  color: #1b598c;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.letter p {
+  margin: 12px 0;
+  font-size: 15px;
+}
+
+.signature {
+  text-align: right;
+  color: #175a91;
+  margin-top: 20px;
+  font-style: italic;
+}
+
+.footer {
+  color: #d8c38c;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+/* SNOW */
+
+.snow {
+  position: absolute;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  animation: snowfall linear forwards;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes treeFloat {
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes twinkle {
+  to { opacity: .4; transform: scale(1.15); }
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) translateX(35px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: scale(.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene" id="scene">
+
+<h1>Merry Christmas</h1>
+
+<div class="subtitle">
+A MAGICAL CHRISTMAS SURPRISE ✨
+</div>
+
+<!-- CHRISTMAS TREE -->
+<div class="tree">🎄</div>
+
+<div class="tree-lights">
+🔴 🟡 🔵 🟢 🔴 🟡
+</div>
+
+<p class="instruction" id="instruction">
+🎁 Tap the gift to open it!
+</p>
+
+<!-- GIFT BOX -->
+<div class="gift" id="gift" onclick="openGift()">
+  <div class="lid"></div>
+  <div class="bow">🎀</div>
+  <div class="box"></div>
+  <div class="ribbon"></div>
+</div>
+
+<!-- BLUE LILY BOUQUET -->
+<div class="flowers" id="flowers">
+
+<svg class="bouquet" viewBox="0 0 300 270"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0%" stop-color="#d5efff"/>
+  <stop offset="45%" stop-color="#579ef4"/>
+  <stop offset="100%" stop-color="#1746a4"/>
+ </linearGradient>
+</defs>
+
+<!-- Stems -->
+<g stroke="#32824c" stroke-width="5" fill="none">
+ <path d="M150 100 Q140 180 150 240"/>
+ <path d="M110 110 Q110 175 145 240"/>
+ <path d="M190 110 Q180 180 155 240"/>
+ <path d="M75 125 Q110 190 145 240"/>
+ <path d="M225 125 Q190 190 155 240"/>
+</g>
+
+<!-- Leaves -->
+<g fill="#26874b">
+ <path d="M140 185 Q85 135 75 170 Q100 205 140 185"/>
+ <path d="M165 190 Q215 135 235 165 Q215 205 165 190"/>
+ <path d="M145 215 Q95 185 100 215 Q125 240 145 215"/>
+ <path d="M160 220 Q205 185 205 215 Q180 240 160 220"/>
+</g>
+
+<!-- Blue Lily 1 -->
+<g transform="translate(150 68)">
+ <g fill="url(#blue)" stroke="#b6e1ff" stroke-width="1.5">
+  <ellipse rx="15" ry="43" cy="-25"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(60)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(120)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(180)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(240)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(300)"/>
+ </g>
+ <circle r="7" fill="#f7db52"/>
+ <g stroke="#f7d85b" stroke-width="2">
+  <path d="M0 0 L-12 -22 M0 0 L12 -22 M0 0 L0 -27"/>
+ </g>
+ <g fill="#e8b83b">
+  <circle cx="-12" cy="-22" r="3"/>
+  <circle cx="12" cy="-22" r="3"/>
+  <circle cy="-27" r="3"/>
+ </g>
+</g>
+
+<!-- Blue Lily 2 -->
+<g transform="translate(82 105) scale(.72)">
+ <g fill="url(#blue)" stroke="#b6e1ff" stroke-width="1.5">
+  <ellipse rx="15" ry="43" cy="-25"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(60)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(120)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(180)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(240)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(300)"/>
+ </g>
+ <circle r="7" fill="#f7db52"/>
+</g>
+
+<!-- Blue Lily 3 -->
+<g transform="translate(218 105) scale(.72)">
+ <g fill="url(#blue)" stroke="#b6e1ff" stroke-width="1.5">
+  <ellipse rx="15" ry="43" cy="-25"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(60)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(120)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(180)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(240)"/>
+  <ellipse rx="15" ry="43" cy="-25" transform="rotate(300)"/>
+ </g>
+ <circle r="7" fill="#f7db52"/>
+</g>
+
+<!-- Wrapping -->
+<path d="M90 145 L150 250 L210 145 L180 235 L120 235 Z"
+fill="#a9d9fa" opacity=".28" stroke="#b7e3ff" stroke-width="2"/>
+
+<path d="M140 225 Q150 210 160 225 Q150 245 140 225"
+fill="#f3d36a"/>
+
+</svg>
+
+<h2>MERRY CHRISTMAS! 💙</h2>
+
+<p>A beautiful blue lily bouquet, specially for you.</p>
+
+</div>
+
+<button id="letterBtn" style="display:none"
+onclick="openLetter()">
+💌 OPEN YOUR LETTER
+</button>
+
+<!-- UPDATED LETTER -->
+<div class="letter" id="letter">
+
+<h3>Dear You, 💙</h3>
+
+<p>
+Merry Christmas! 🎄
+</p>
+
+<p>
+Even though we don't know each other personally,
+I just wanted to make this Christmas a little
+more special for you.
+</p>
+
+<p>
+This is just a small surprise, but I hope it
+brings a smile to your face. I wish you
+happiness, peace, and more wonderful moments
+in life.
+</p>
+
+<p>
+May you enjoy this Christmas and have a
+beautiful year ahead. Always take care
+and keep smiling!
+</p>
+
+<p>
+Merry Christmas once again! ✨
+</p>
+
+<div class="signature">
+From,<br>
+Someone wishing you a wonderful Christmas. 💙
+</div>
+
+</div>
+
+<div class="footer">
+CHRISTMAS MAGIC • 2026
+</div>
+
+</div>
+
+<script>
+
+let opened = false;
+
+function openGift() {
+ if(opened) return;
+ opened = true;
+
+ document.getElementById("gift").classList.add("open");
+
+ document.getElementById("instruction").innerHTML =
+ "✨ YOUR SURPRISE IS HERE! ✨";
+
+ setTimeout(() => {
+  document.getElementById("gift").style.display = "none";
+  document.getElementById("flowers").classList.add("show");
+  document.getElementById("letterBtn").style.display = "block";
+  document.getElementById("instruction").innerHTML =
+  "💙 A BLUE LILY BOUQUET FOR YOU 💙";
+ }, 1100);
+}
+
+function openLetter() {
+ document.getElementById("letter").classList.add("show");
+ document.getElementById("letterBtn").style.display = "none";
+
+ document.getElementById("letter").scrollIntoView({
+  behavior: "smooth",
+  block: "center"
+ });
+}
+
+// Snowfall
+function makeSnow() {
+ let snow = document.createElement("div");
+ snow.className = "snow";
+ snow.innerHTML = "❄";
+ snow.style.left = Math.random()*100 + "vw";
+ snow.style.fontSize = (10+Math.random()*15)+"px";
+ snow.style.animationDuration = (4+Math.random()*6)+"s";
+
+ document.getElementById("scene").appendChild(snow);
+
+ setTimeout(() => snow.remove(), 10000);
+}
+
+setInterval(makeSnow, 150);
+
+</script>
+
+</body>
+</html>
